@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Thi Vào Lớp 10 Chuyên - Ms Lê Hằng English</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8854C0;
+            --secondary: #FDCB6E;
+            --accent: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --text-color: #2D3436;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            position: relative;
+            padding: 20px 10px;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Lớp họa tiết quả đào, ngôi sao, đám mây bay lơ lửng */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><text y='40' x='10' font-size='28' fill='rgba(255,255,255,0.18)'>⭐</text><text y='100' x='70' font-size='28' fill='rgba(255,255,255,0.18)'>🐱</text><text y='50' x='80' font-size='24' fill='rgba(255,255,255,0.15)'>🌸</text><text y='95' x='20' font-size='32' fill='rgba(255,255,255,0.15)'>☁️</text></svg>");
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+            animation: patternFloat 30s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes patternFloat {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 120px 240px; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            z-index: 1;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+        }
+
+        header h5 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .warning-box {
+            background: #FFF9E6;
+            border: 4px dashed #FDCB6E;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .warning-box h4 {
+            color: #D35400;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+        .warning-box p {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.6;
+            color: #57606F;
+        }
+        .warning-box .scroll-hint {
+            display: inline-block;
+            margin-top: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.4);
+            height: 22px;
+            border-radius: 11px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00C9A7, #00D26A);
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.12);
+            border: 3px solid #E2E8F0;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .question-number {
+            background: var(--primary);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .source-tag {
+            background: #E2E8F0;
+            color: #4A5568;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #1A202C;
+        }
+
+        /* Phần gạch chân hiển thị của đề bài gốc */
+        .ul-error {
+            text-decoration: underline;
+            font-weight: 900;
+            color: #4A5568;
+            padding: 0 2px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #F8FAFC;
+            border: 3px solid #E2E8F0;
+            border-bottom: 7px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            outline: none;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            transform: translateY(-2px);
+            border-color: #CBD5E1;
+            background: #EDF2F7;
+        }
+
+        .option-btn:active:not(.disabled) {
+            transform: translateY(4px);
+            border-bottom-width: 3px;
+        }
+
+        .option-btn.correct-choice {
+            background: #E8FDF4 !important;
+            border-color: var(--correct) !important;
+            border-bottom: 7px solid #00A352 !important;
+            color: #007A3E !important;
+        }
+
+        .option-btn.wrong-choice {
+            background: #FFEBEB !important;
+            border-color: var(--wrong) !important;
+            border-bottom: 7px solid #D63031 !important;
+            color: #B31E29 !important;
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #F8FAFC;
+            border-radius: 15px;
+            border: 2px dashed #CBD5E1;
+            padding: 18px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .explanation-box h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 900;
+        }
+
+        .exp-section {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: #4A5568;
+        }
+        .exp-section strong {
+            color: #1A202C;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 20px 0 60px 0;
+        }
+
+        .submit-btn {
+            background: #FF9F43;
+            color: white;
+            border: none;
+            border-bottom: 6px solid #E67E22;
+            padding: 16px 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            transition: all 0.1s;
+        }
+        .submit-btn:hover {
+            background: #FFA852;
+            transform: translateY(-2px);
+        }
+        .submit-btn:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 30px;
+            padding: 35px;
+            text-align: center;
+            border: 4px solid var(--primary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            animation: popUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-score {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .modal-comment {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.6;
+            color: #4A5568;
+            margin-bottom: 25px;
+            background: #F7FAFC;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .close-modal-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-bottom: 5px solid #00A387;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            display: none;
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h5>Giáo viên tạo: Ms Lê Hằng English</h5>
+        </header>
+
+        <div class="warning-box">
+            <h4>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h4>
+            <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+            <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+            <span class="scroll-hint">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="main-progress"></div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-container">
+            <button class="submit-btn" onclick="submitExam()">🎉 NỘP BÀI TỔNG KẾT 🎉</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-content">
+            <h2>Kết Quả Luyện Tập Của Con!</h2>
+            <div class="modal-score" id="score-text">0/50</div>
+            <div class="modal-comment" id="comment-text">Đang tải lời khuyên...</div>
+            <button class="close-modal-btn" onclick="closeModal()">Làm Lại Lần Nữa 🌟</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                id: 51,
+                source: "Gốc",
+                sentence: "In the 1920's cinema became an important art form and one of the ten largest <span class='ul-error'>industry</span> in the United States.",
+                displayQuestion: "Identify the incorrect underlined part:<br>In the 1920's cinema <span class='ul-error'>became</span> (A) an <span class='ul-error'>important</span> (B) art form and <span class='ul-error'>one of the ten largest</span> (C) <span class='ul-error'>industry</span> (D) in the United States.",
+                options: [
+                    { key: "A", text: "became" },
+                    { key: "B", text: "important" },
+                    { key: "C", text: "one of the ten largest" },
+                    { key: "D", text: "industry" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Vào những năm 1920, điện ảnh đã trở thành một loại hình nghệ thuật quan trọng và là một trong mười ngành công nghiệp lớn nhất tại Hoa Kỳ.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. became (v): quá khứ của become, hợp lý về mặt mốc thời gian 1920s.<br>B. important (adj): tính từ bổ nghĩa cho cụm danh từ art form.<br>C. one of the ten largest: cấu trúc so sánh nhất đi sau 'one of'.<br>D. industry (n): danh từ số ít.",
+                    step3: "Đáp án đúng là D (industry) vì theo quy tắc ngữ pháp, cấu trúc 'one of the + so sánh nhất + danh từ' luôn luôn phải đi với danh từ đếm được số nhiều (plural noun). Do đó phải đổi 'industry' thành 'industries'.",
+                    step4: "Các vị trí A, B, C hoàn toàn chính xác về mặt thì quá khứ đơn, vị trí tính từ bổ nghĩa và trật tự so sánh."
+                }
+            },
+            {
+                id: 52,
+                source: "Gốc",
+                sentence: "To improve effectively, a musician must thorough understand the conventions of a given musical style.",
+                displayQuestion: "Identify the incorrect underlined part:<br>To improve <span class='ul-error'>effectively</span> (A), a musician must <span class='ul-error'>thorough</span> (B) <span class='ul-error'>understand</span> (C) the conventions <span class='ul-error'>of a given</span> (D) musical style.",
+                options: [
+                    { key: "A", text: "effectively" },
+                    { key: "B", text: "thorough" },
+                    { key: "C", text: "understand" },
+                    { key: "D", text: "of a given" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Để tiến bộ một cách hiệu quả, một nhạc sĩ phải hiểu rõ một cách thấu đáo các quy ước của một phong cách âm nhạc nhất định.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. effectively (adv): trạng từ bổ nghĩa cho động từ 'improve'.<br>B. thorough (adj): tính từ mang nghĩa sâu sắc, thấu đáo.<br>C. understand (v): động từ nguyên mẫu đứng sau động từ khuyết thiếu 'must'.<br>D. of a given: của một... cụ thể/nhất định.",
+                    step3: "Đáp án đúng là B (thorough) vì vị trí này đứng trước động từ thường 'understand' nhằm bổ nghĩa cho hành động hiểu, do đó bắt buộc phải sử dụng một Trạng từ (adverb). Sửa 'thorough' thành 'thoroughly'.",
+                    step4: "Các từ A đúng vị trí trạng từ, C đúng dạng nguyên mẫu sau khuyết thiếu, D chuẩn xác ngữ cảnh."
+                }
+            },
+            {
+                id: 53,
+                source: "Gốc",
+                sentence: "Some hangars, buildings used to hold large aircraft, are very tall that rain occasionally falls from clouds that form along the ceilings.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Some hangars, <span class='ul-error'>buildings used</span> (A) to hold large aircraft, are <span class='ul-error'>very</span> (B) tall <span class='ul-error'>that</span> (C) rain occasionally falls from clouds that form along <span class='ul-error'>the ceilings</span> (D).",
+                options: [
+                    { key: "A", text: "buildings used" },
+                    { key: "B", text: "very" },
+                    { key: "C", text: "that" },
+                    { key: "D", text: "the ceilings" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Một số nhà vòm máy bay, những tòa nhà được sử dụng để chứa máy bay lớn, cao đến mức thỉnh thoảng mưa rơi xuống từ những đám mây hình thành dọc theo trần nhà.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. buildings used: mệnh đề quan hệ rút gọn thể bị động.<br>B. very (adv): rất (chỉ mức độ).<br>C. that: từ nối trong cấu trúc mệnh đề kết quả.<br>D. the ceilings (n): các trần nhà.",
+                    step3: "Đáp án đúng là B (very) vì câu có từ nối 'that' ở phía sau tạo thành mệnh đề chỉ kết quả 'Quá... đến nỗi mà'. Cấu trúc chuẩn phải là: 'so + adj + that'. Sửa 'very' thành 'so'.",
+                    step4: "Các phương án A, C, D đều đúng ngữ pháp cấu trúc bổ ngữ và danh từ số nhiều."
+                }
+            },
+            {
+                id: 54,
+                source: "Gốc",
+                sentence: "According to most psychological studies, body language expresses a speaker's emotions and attitudes and it also tends to affect the emotions and attitudes of the listen.",
+                displayQuestion: "Identify the incorrect underlined part:<br>According to most psychological studies, body language <span class='ul-error'>expresses</span> (A) a speaker's emotions and attitudes <span class='ul-error'>and it also</span> (B) <span class='ul-error'>tends to affect</span> (C) the emotions and attitudes of the <span class='ul-error'>listen</span> (D).",
+                options: [
+                    { key: "A", text: "expresses" },
+                    { key: "B", text: "and it also" },
+                    { key: "C", text: "tends to affect" },
+                    { key: "D", text: "listen" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Theo hầu hết các nghiên cứu tâm lý, ngôn ngữ cơ thể thể hiện cảm xúc và thái độ của người nói và nó cũng có xu hướng ảnh hưởng đến cảm xúc và thái độ của người nghe.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. expresses (v): chia số ít theo 'body language'.<br>B. and it also: từ nối và đại từ thay thế.<br>C. tends to affect: xu hướng ảnh hưởng (tend + to V).<br>D. listen (v): động từ nguyên mẫu nghe.",
+                    step3: "Đáp án đúng là D (listen) vì đứng sau mạo từ 'the' và giới từ 'of' bắt buộc phải là một danh từ hoặc cụm danh từ đóng vai trò tân ngữ. Hơn nữa vế trước có đối tượng song hành 'a speaker's' (người nói) nên vế sau phải đổi động từ 'listen' thành danh từ chỉ người 'listener' (người nghe).",
+                    step4: "A, B, C đúng ngữ pháp hoàn toàn dựa vào sự hòa hợp chủ vị và cấu trúc câu ghép."
+                }
+            },
+            {
+                id: 55,
+                source: "Gốc",
+                sentence: "Chocolate is prepared by a complexity process of cleaning, blending, and roasting cocoa beans, which must be ground and mixed with sugar.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Chocolate <span class='ul-error'>is prepared</span> (A) by a <span class='ul-error'>complexity</span> (B) process of cleaning, blending, and roasting cocoa beans, <span class='ul-error'>which</span> (C) must be ground and <span class='ul-error'>mixed with</span> (D) sugar.",
+                options: [
+                    { key: "A", text: "is prepared" },
+                    { key: "B", text: "complexity" },
+                    { key: "C", text: "which" },
+                    { key: "D", text: "mixed with" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Sô-cô-la được chuẩn bị bằng một quá trình phức tạp bao gồm làm sạch, trộn và rang hạt ca cao, loại hạt phải được xay nhỏ và trộn với đường.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. is prepared: thể bị động thì hiện tại đơn.<br>B. complexity (n): sự phức tạp.<br>C. which: đại từ quan hệ thay thế cho cụm danh từ phía trước.<br>D. mixed with: được trộn với (dạng bị động song hành cùng ground).",
+                    step3: "Đáp án đúng là B (complexity) vì từ đứng trước bổ nghĩa trực tiếp cho danh từ 'process' (quá trình) phải là một Tính từ (adjective). Sửa danh từ 'complexity' thành tính từ 'complex' (phức tạp).",
+                    step4: "A đúng thể bị động của vật, C bổ ngữ chính xác cho vật, D đúng cấu trúc song hành cấu tạo phân từ hai."
+                }
+            },
+            {
+                id: 56,
+                source: "Gốc",
+                sentence: "Antique collecting became a significant pastime in the 1980 when old object began to be appreciated for their beauty as well as for their historical importance.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Antique collecting <span class='ul-error'>became</span> (A) a significant pastime <span class='ul-error'>in the 1980</span> (B) when old <span class='ul-error'>object</span> (C) began to be appreciated for their beauty as well as for their historical <span class='ul-error'>importance</span> (D).",
+                options: [
+                    { key: "A", text: "became" },
+                    { key: "B", text: "in the 1980" },
+                    { key: "C", text: "object" },
+                    { key: "D", text: "importance" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Thu thập đồ cổ đã trở thành một trò tiêu khiển quan trọng vào thập niên 1980 khi các đồ vật cổ bắt đầu được đánh giá cao vì vẻ đẹp cũng như tầm quan trọng lịch sử của chúng.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. became (v): quá khứ đơn của become.<br>B. in the 1980: cụm từ chỉ thời gian.<br>C. object (n): danh từ đếm được số ít đứng trần.<br>D. importance (n): danh từ sự quan trọng đứng sau tính từ sở hữu.",
+                    step3: "Đáp án đúng là C (object) vì phía sau ta thấy có đại từ sở hữu số nhiều 'their beauty' và 'their historical importance' thay thế cho nó. Một danh từ đếm được không thể đứng một mình không có mạo từ khi mang nghĩa chung chung. Sửa 'object' thành số nhiều 'objects'. (Lưu ý: phần B trong các đề chuẩn thường in là 1980s, nếu đề này gõ thiếu chữ s thì lỗi nặng nhất vẫn thuộc về C để tương thích với 'their').",
+                    step4: "A, B, D đều đảm bảo cấu trúc thời gian và từ loại danh từ trừu tượng."
+                }
+            },
+            {
+                id: 57,
+                source: "Gốc",
+                sentence: "American painter, Georgia O'Keeffe is well known as her large paintings of flowers in which single blossoms are presented as if in close up.",
+                displayQuestion: "Identify the incorrect underlined part:<br>American painter, Georgia O'Keeffe is <span class='ul-error'>well known as</span> (A) her large paintings of flowers <span class='ul-error'>in which</span> (B) single blossoms <span class='ul-error'>are presented</span> (C) as if <span class='ul-error'>in close up</span> (D).",
+                options: [
+                    { key: "A", text: "well known as" },
+                    { key: "B", text: "in which" },
+                    { key: "C", text: "are presented" },
+                    { key: "D", text: "in close up" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Họa sĩ người Mỹ, Georgia O'Keeffe nổi tiếng vì những bức tranh lớn vẽ hoa, trong đó các bông hoa đơn lẻ được thể hiện như thể đang cận cảnh.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. well known as: nổi tiếng với tư cách là.<br>B. in which: trong đó (in the paintings).<br>C. are presented: được trình bày, thể hiện (bị động số nhiều).<br>D. in close up: ở góc nhìn cận cảnh.",
+                    step3: "Đáp án đúng là A (well known as). Cấu trúc 'be known as / well known as' dùng để chỉ chức danh, vai trò (Ví dụ: nổi tiếng với tư cách là họa sĩ). Còn ở đây phía sau là lý do khiến bà nổi tiếng 'her large paintings' (những bức tranh của bà) nên ta phải dùng cụm từ 'be well known for' (nổi tiếng vì cái gì). Sửa 'as' thành 'for'.",
+                    step4: "B, C, D hoàn toàn chính xác về mặt đại từ quan hệ chỉ vị trí và thể bị động của danh từ số nhiều blossoms."
+                }
+            },
+            {
+                id: 58,
+                source: "Gốc",
+                sentence: "Ripe fruit is often stored in a place who contains much carbon dioxide so that the fruit will not decay too rapidly.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Ripe fruit is <span class='ul-error'>often stored</span> (A) in a place <span class='ul-error'>who</span> (B) <span class='ul-error'>contains</span> (C) much carbon dioxide so that the fruit will not decay <span class='ul-error'>too rapidly</span> (D).",
+                options: [
+                    { key: "A", text: "often stored" },
+                    { key: "B", text: "who" },
+                    { key: "C", text: "contains" },
+                    { key: "D", text: "too rapidly" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Trái cây chín thường được bảo quản ở một nơi chứa nhiều khí các-bô-níc để trái cây không bị thối rữa quá nhanh.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. often stored: trạng từ tần suất + động từ bị động phân từ hai.<br>B. who: đại từ quan hệ thay thế cho người.<br>C. contains (v): chứa đựng (chia số ít theo a place).<br>D. too rapidly (adv): quá nhanh (bổ nghĩa cho động từ thường decay).",
+                    step3: "Đáp án đúng là B (who) vì danh từ đi trước bị bổ nghĩa là 'a place' (một nơi chốn/sự vật), không phải con người. Do đó không thể dùng đại từ quan hệ 'who'. Sửa 'who' thành 'which' hoặc 'that'.",
+                    step4: "A đúng cấu trúc bị động hiện tại đơn, C đúng quy tắc chia động từ số ít, D dùng đúng trạng từ đuôi -ly bổ nghĩa cho động từ tự thân decay."
+                }
+            },
+            {
+                id: 59,
+                source: "Gốc",
+                sentence: "Despite television is the dominant entertainment medium for United States households, Garrison Keiller's Saturday night radio show of folk songs and stories is heard by millions of people.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>Despite</span> (A) television is the <span class='ul-error'>dominant</span> (B) entertainment medium for United States households, Garrison Keiller's Saturday night radio show of folk songs and stories <span class='ul-error'>is heard</span> (C) <span class='ul-error'>by millions</span> (D) of people.",
+                options: [
+                    { key: "A", text: "Despite" },
+                    { key: "B", text: "dominant" },
+                    { key: "C", text: "is heard" },
+                    { key: "D", text: "by millions" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Mặc dù truyền hình là phương tiện giải trí thống trị đối với các hộ gia đình ở Hoa Kỳ, chương trình phát thanh đêm thứ Bảy của Garrison Keiller gồm các bài hát dân ca và câu chuyện vẫn được hàng triệu người đón nghe.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. Despite (prep): mặc dù (theo sau là danh từ/V-ing).<br>B. dominant (adj): chiếm ưu thế, thống trị.<br>C. is heard: được nghe thấy (thể bị động).<br>D. by millions: bởi hàng triệu.",
+                    step3: "Đáp án đúng là A (Despite) vì ngay phía sau vị trí này là cụm 'television is the dominant...' - đây là một mệnh đề hoàn chỉnh (Clause) có đầy đủ Chủ ngữ và Động từ chia. Do đó ta không thể dùng giới từ 'Despite' mà phải dùng liên từ 'Although / Even though'.",
+                    step4: "B đúng từ loại bổ nghĩa cho danh từ, C đúng thể bị động của chương trình số ít, D đúng cấu trúc chỉ số lượng ước chừng."
+                }
+            },
+            {
+                id: 60,
+                source: "Gốc",
+                sentence: "Matthew C. Perry, a United States naval commander, gained fame not in war and through diplomacy.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Matthew C. Perry, a United States naval commander, <span class='ul-error'>gained</span> (A) fame <span class='ul-error'>not in</span> (B) war <span class='ul-error'>and</span> (C) <span class='ul-error'>through</span> (D) diplomacy.",
+                options: [
+                    { key: "A", text: "gained" },
+                    { key: "B", text: "not in" },
+                    { key: "C", text: "and" },
+                    { key: "D", text: "through" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Matthew C. Perry, một chỉ huy hải quân Hoa Kỳ, đã đạt được sự nổi tiếng không phải trong chiến tranh mà là thông qua con đường ngoại giao.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. gained (v): đạt được (quá khứ đơn).<br>B. not in: không phải trong...<br>C. and (conj): liên từ và.<br>D. through (prep): thông qua.",
+                    step3: "Đáp án đúng là C (and) vì câu này sử dụng cấu trúc tương phản song hành cố định: 'not... but...' (không phải cái này... mà là cái kia...). Do đó cần thay liên từ kết hợp 'and' bằng 'but'.",
+                    step4: "A đúng thì quá khứ của nhân vật lịch sử, B và D đúng cấu trúc giới từ chỉ phương thức."
+                }
+            },
+            {
+                id: 61,
+                source: "Gốc",
+                sentence: "One of the most impressive collections of nineteenth-century European paintings in the United States can be found to the Philadelphia Museum of Art.",
+                displayQuestion: "Identify the incorrect underlined part:<br>One of the most impressive collections <span class='ul-error'>of</span> (A) nineteenth-century European paintings <span class='ul-error'>in</span> (B) the United States can be found <span class='ul-error'>to</span> (C) <span class='ul-error'>the</span> (D) Philadelphia Museum of Art.",
+                options: [
+                    { key: "A", text: "of" },
+                    { key: "B", text: "in" },
+                    { key: "C", text: "to" },
+                    { key: "D", text: "the" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Một trong những bộ sưu tập tranh châu Âu thế kỷ 19 ấn tượng nhất tại Hoa Kỳ có thể được tìm thấy tại Bảo tàng Nghệ thuật Philadelphia.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. of (prep): giới từ sở hữu của bộ sưu tập.<br>B. in (prep): giới từ chỉ vị trí trong lòng quốc gia.<br>C. to (prep): giới từ chỉ hướng tới.<br>D. the (article): mạo từ xác định đi với tên riêng cơ quan tổ chức bảo tàng.",
+                    step3: "Đáp án đúng là C (to) vì động từ 'find' ở thể bị động 'can be found' khi đi với địa điểm vị trí cố định (bảo tàng) phải đi kèm giới từ chỉ vị trí chốn ở như 'in' hoặc 'at', không đi với giới từ chỉ hướng dịch chuyển 'to'. Sửa 'to' thành 'in' hoặc 'at'.",
+                    step4: "A, B, D tuân thủ đúng quy tắc giới từ chỉ thuộc tính và mạo từ xác định duy nhất."
+                }
+            },
+            {
+                id: 62,
+                source: "Gốc",
+                sentence: "In the nineteenth century, women used quilts to inscribe their responses to social, economic, and politics issues.",
+                displayQuestion: "Identify the incorrect underlined part:<br>In the nineteenth century, women <span class='ul-error'>used</span> (A) quilts <span class='ul-error'>to inscribe</span> (B) their responses to social, economic, <span class='ul-error'>and</span> (C) <span class='ul-error'>politics</span> (D) issues.",
+                options: [
+                    { key: "A", text: "used" },
+                    { key: "B", text: "to inscribe" },
+                    { key: "C", text: "and" },
+                    { key: "D", text: "politics" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Vào thế kỷ mười chín, phụ nữ đã sử dụng những tấm chăn bông để ghi lại những phản hồi của họ đối với các vấn đề xã hội, kinh tế và chính trị.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. used (v): động từ chia quá khứ.<br>B. to inscribe: để ghi chép lại (chỉ mục đích).<br>C. and: từ nối liệt kê thành phần cuối.<br>D. politics (n): danh từ ngành chính trị, chính trị học.",
+                    step3: "Đáp án đúng là D (politics) vì áp dụng quy tắc cấu trúc song hành (Parallel Structure). Phía trước ta có một loạt các từ nối bằng dấu phẩy bổ nghĩa cho danh từ 'issues' là các tính từ: 'social' (thuộc xã hội) và 'economic' (thuộc kinh tế). Do đó từ loại ở vị trí cuối cùng này cũng bắt buộc phải là một Tính từ đồng dạng. Sửa danh từ 'politics' thành tính từ 'political'.",
+                    step4: "A, B, C hoàn toàn chính xác về mặt phối thì quá khứ và cách dùng động từ nguyên mẫu chỉ mục đích."
+                }
+            },
+            {
+                id: 63,
+                source: "Đồng Nai",
+                sentence: "Hot at the equator causes the air to expand, rise, and flow toward the poles.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>Hot</span> (A) at the equator <span class='ul-error'>causes</span> (B) the air <span class='ul-error'>to expand</span> (C), rise, and flow <span class='ul-error'>toward</span> (D) the poles.",
+                options: [
+                    { key: "A", text: "Hot" },
+                    { key: "B", text: "causes" },
+                    { key: "C", text: "to expand" },
+                    { key: "D", text: "toward" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Sức nóng ở vùng xích đạo làm cho không khí nở ra, bốc lên cao và luân chuyển về phía hai cực.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. Hot (adj): nóng (tính từ đứng đầu câu làm chủ ngữ).<br>B. causes (v): gây ra, làm cho (chia số ít).<br>C. to expand: nở ra (động từ nguyên mẫu đứng sau cấu trúc cause smth to V).<br>D. toward (prep): về phía.",
+                    step3: "Đáp án đúng là A (Hot). Vị trí đứng đầu câu làm Chủ ngữ chính của câu trước cụm giới từ bắt buộc phải là một Danh từ (noun) chứ không thể là một tính từ trơ trọi như vậy. Do đó ta phải biến đổi tính từ 'Hot' thành danh từ tương ứng chỉ nhiệt độ/sức nóng là 'Heat'.",
+                    step4: "B chia số ít hợp lý theo danh từ không đếm được, C đúng cấu trúc định vị động từ hệ quả 'cause + O + to V'."
+                }
+            },
+            {
+                id: 64,
+                source: "Đồng Nai",
+                sentence: "One of the world's most natural important resources is rivers, lakes and streams.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>One of</span> (A) the world's most <span class='ul-error'>natural important</span> (B) <span class='ul-error'>resources</span> (C) <span class='ul-error'>is</span> (D) rivers, lakes and streams.",
+                options: [
+                    { key: "A", text: "One of" },
+                    { key: "B", text: "natural important" },
+                    { key: "C", text: "resources" },
+                    { key: "D", text: "is" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Một trong những tài nguyên thiên nhiên quan trọng nhất của thế giới là sông, hồ và các dòng suối.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. One of: một trong những.<br>B. natural important: trật tự tính từ song hành tự nhiên và quan trọng.<br>C. resources (n): các nguồn tài nguyên (số nhiều đứng sau One of).<br>D. is (v): động từ to-be chia số ít theo chủ ngữ chính 'One'.",
+                    step3: "Đáp án đúng là B (natural important) vì sai trật tự sắp xếp các tính từ cùng bổ nghĩa cho một danh từ. Tính từ chỉ ý kiến đánh giá, tầm quan trọng (important) phải luôn đứng trước tính từ phân loại bản chất, nguồn gốc tự nhiên (natural). Sửa thành: 'important natural'.",
+                    step4: "A, C đúng cấu trúc 'one of + N số nhiều', D đúng vì động từ chia theo đại từ đại diện duy nhất 'One'."
+                }
+            },
+            {
+                id: 65,
+                source: "Đồng Nai",
+                sentence: "Many cities are on large rivers, and almost every country has at least one river that plays an important part in the lifes of its people.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Many cities are <span class='ul-error'>on</span> (A) large rivers, and <span class='ul-error'>almost every</span> (B) country has at least one river that plays an <span class='ul-error'>important part</span> (C) in the <span class='ul-error'>lifes</span> (D) of its people.",
+                options: [
+                    { key: "A", text: "on" },
+                    { key: "B", text: "almost every" },
+                    { key: "C", text: "important part" },
+                    { key: "D", text: "lifes" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Nhiều thành phố nằm bên các con sông lớn, và hầu như quốc gia nào cũng có ít nhất một con sông đóng vai trò quan trọng trong cuộc sống của người dân.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. on (prep): nằm trên/bên bờ sông.<br>B. almost every: hầu hết mọi quốc gia.<br>C. important part: bộ phận/vai trò quan trọng (play an important part in: đóng vai trò quan trọng vào...).<br>D. lifes: dạng số nhiều viết sai chính tả của từ life.",
+                    step3: "Đáp án đúng là D (lifes) vì danh từ 'life' (cuộc sống/mạng sống) khi chuyển sang dạng số nhiều (đại diện cho cuộc sống của nhiều người 'its people') có quy tắc biến đổi đuôi '-fe' thành '-ves'. Do đó từ viết đúng chính tả phải là 'lives'.",
+                    step4: "A dùng đúng giới từ định vị địa lý bên sông, B đúng cụm định lượng, C đúng cụm từ cố định Collocation."
+                }
+            },
+            {
+                id: 66,
+                source: "Đồng Nai",
+                sentence: "Besides transportation, rivers provide food, water for crops, water to drink, and opportunities for recreation for people live along their banks.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>Besides</span> (A) transportation, rivers provide food, water <span class='ul-error'>for crops</span> (B), water to drink, and opportunities for <span class='ul-error'>recreation</span> (C) for people <span class='ul-error'>live</span> (D) along their banks.",
+                options: [
+                    { key: "A", text: "Besides" },
+                    { key: "B", text: "for crops" },
+                    { key: "C", text: "recreation" },
+                    { key: "D", text: "live" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bên cạnh việc giao thông vận tải, các con sông còn cung cấp thức ăn, nước tưới cho cây trồng, nước để uống và các cơ hội giải trí cho những người sống dọc theo bờ sông.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. Besides (prep): bên cạnh, ngoài ra.<br>B. for crops: dành cho mùa màng cây trồng.<br>C. recreation (n): sự giải trí.<br>D. live (v): động từ nguyên mẫu sinh sống.",
+                    step3: "Đáp án đúng là D (live). Trong câu đã có động từ chính được chia là 'provide' (cung cấp). Cụm từ phía sau 'people live along their banks' chứa đối tượng danh từ 'people', do đó hành động 'live' phải được chia ở dạng Mệnh đề quan hệ để bổ nghĩa cho người. Ta phải sửa thành 'who live' hoặc dùng phân từ rút gọn chủ động là 'living'.",
+                    step4: "A phân biệt đúng với beside chỉ vị trí, B và C đúng cấu trúc danh từ mục đích."
+                }
+            },
+            {
+                id: 67,
+                source: "Đồng Nai",
+                sentence: "And in order to get water for crops, engineers sometimes build a dam along a river and let the water become a lake behind the dam.",
+                displayQuestion: "Identify the incorrect underlined part:<br>And <span class='ul-error'>in order to</span> (A) get water for crops, engineers <span class='ul-error'>sometimes</span> (B) build a dam <span class='ul-error'>along</span> (C) a river and <span class='ul-error'>let</span> (D) the water become a lake behind the dam.",
+                options: [
+                    { key: "A", text: "in order to" },
+                    { key: "B", text: "sometimes" },
+                    { key: "C", text: "along" },
+                    { key: "D", text: "let" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Vào mục đích lấy nước cho cây trồng, các kỹ sư đôi khi xây dựng một con đập chắn ngang dòng sông và để nước tích lại thành một hồ chứa phía sau con đập.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. in order to: để mà (chỉ mục đích).<br>B. sometimes (adv): đôi khi (trạng từ tần suất hiện tại đơn).<br>C. along (prep): dọc theo bờ.<br>D. let (v): để cho (let + O + V nguyên mẫu).",
+                    step3: "Đáp án đúng là C (along) vì sai giới từ chỉ không gian theo ngữ cảnh thực tế. Không ai xây đập chạy 'dọc theo' chiều dài dòng sông cả, mà phải xây đập 'ngăn ngang/chắn ngang' qua dòng nước để chặn nước lại. Sửa giới từ 'along' thành 'across' (ngang qua).",
+                    step4: "A dùng đúng cụm chỉ mục đích đứng trước động từ nguyên mẫu, B đúng vị trí trạng từ, D áp dụng đúng cấu trúc tác động thể sai khiến của từ 'let'."
+                }
+            },
+            {
+                id: 68,
+                source: "Đồng Nai",
+                sentence: "Then people can use the water not only to irrigate fields but to make electricity for homes and industries as also.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Then people can <span class='ul-error'>use</span> (A) the water <span class='ul-error'>not only</span> (B) to irrigate fields <span class='ul-error'>but to make</span> (C) electricity for homes and industries <span class='ul-error'>as also</span> (D).",
+                options: [
+                    { key: "A", text: "use" },
+                    { key: "B", text: "not only" },
+                    { key: "C", text: "but to make" },
+                    { key: "D", text: "as also" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Sau đó, người dân có thể sử dụng nước không chỉ để tưới tiêu đồng ruộng mà còn để sản xuất điện cho các hộ gia đình và ngành công nghiệp nữa.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. use (v): sử dụng (nguyên mẫu sau động từ khuyết thiếu can).<br>B. not only: không những (thành tố đầu của cặp từ nối).<br>C. but to make: mà còn để làm (đảm bảo song hành cấu trúc tương phản có cụm to-V phía trước).<br>D. as also: trạng từ viết sai cấu trúc.",
+                    step3: "Đáp án đúng là D (as also). Ta có cấu trúc tương hợp song hành 'not only... but also...'. Tuy nhiên, khi từ nhấn mạnh đặt ở cuối câu để biểu thị ý nghĩa 'cũng như vậy', cụm từ chuẩn ngữ pháp tiếng Anh bắt buộc phải là 'as well'. Sửa 'as also' thành 'as well' (hoặc nếu muốn dùng 'also' thì phải đưa lên đứng trước động từ: 'but also to make').",
+                    step4: "Các vị trí A, B, C hoàn toàn chuẩn chỉnh cấu trúc liệt kê mục đích."
+                }
+            },
+            {
+                id: 69,
+                source: "Đồng Nai",
+                sentence: "However, the water often becomes polluted when cities on river banks grow in size and the number of industries increase.",
+                displayQuestion: "Identify the incorrect underlined part:<br>However, the water <span class='ul-error'>often becomes</span> (A) polluted when <span class='ul-error'>cities on</span> (B) river banks grow in size <span class='ul-error'>and</span> (C) the number of industries <span class='ul-error'>increase</span> (D).",
+                options: [
+                    { key: "A", text: "often becomes" },
+                    { key: "B", text: "cities on" },
+                    { key: "C", text: "and" },
+                    { key: "D", text: "increase" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Tuy nhiên, nguồn nước thường trở nên ô nhiễm khi các thành phố bên bờ sông phát triển về quy mô và số lượng các ngành công nghiệp gia tăng.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. often becomes: trạng từ tần suất đứng trước động từ thường chia số ít theo 'the water'.<br>B. cities on: các thành phố nằm trên bờ sông.<br>C. and: liên từ và kết nối mệnh đề phụ.<br>D. increase (v): động từ nguyên mẫu tăng lên.",
+                    step3: "Đáp án đúng là D (increase) vì vi phạm quy tắc hòa hợp giữa Chủ ngữ và Động từ. Chủ ngữ của mệnh đề này là cụm 'The number of + danh từ số nhiều', quy tắc ngữ pháp quy định cụm chủ ngữ này biểu thị ý nghĩa 'Số lượng của...' nên luôn luôn được tính là một thực thể số ít, yêu cầu động từ đi kèm phải chia ở dạng số ít. Sửa 'increase' thành 'increases'.",
+                    step4: "A chia đúng theo danh từ không đếm được 'water', B dùng đúng giới từ chỉ vị trí tiếp giáp đường sông."
+                }
+            },
+            {
+                id: 70,
+                source: "Đồng Nai",
+                sentence: "We are learning that it is necessary to keep rivers clean unless we want to enjoy the benefits of the natural resources.",
+                displayQuestion: "Identify the incorrect underlined part:<br>We <span class='ul-error'>are learning</span> (A) that it is <span class='ul-error'>necessary</span> (B) to keep rivers clean <span class='ul-error'>unless</span> (C) we want <span class='ul-error'>to enjoy</span> (D) the benefits of the natural resources.",
+                options: [
+                    { key: "A", text: "are learning" },
+                    { key: "B", text: "necessary" },
+                    { key: "C", text: "unless" },
+                    { key: "D", text: "to enjoy" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc theo từ gốc để tìm sự bất hợp lý: 'Chúng ta đang hiểu ra rằng việc giữ cho các con sông sạch sẽ là cần thiết trừ khi chúng ta muốn tận hưởng những lợi ích từ tài nguyên thiên nhiên.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. are learning: đang học hỏi/nhận thức được.<br>B. necessary (adj): cần thiết (it is + adj + to V).<br>C. unless (conj): trừ khi (bằng với If... not).<br>D. to enjoy: tận hưởng (want + to V).",
+                    step3: "Đáp án đúng là C (unless) vì lỗi sai ngữ nghĩa ngữ cảnh của liên từ điều kiện. Để câu có nghĩa logic tích cực: 'giữ sông sạch là cần thiết NẾU chúng ta muốn hưởng lợi ích', ta phải thay từ loại phủ định 'unless' thành liên từ khẳng định 'if'.",
+                    step4: "A chia thì tiếp diễn diễn tả hành động đang diễn tiến nhận thức, B đúng cấu trúc tính từ giả định, D đúng dạng động từ theo sau want."
+                }
+            },
+            {
+                id: 71,
+                source: "Hà Nam",
+                sentence: "George has not completed the assignment yet, and Maria hasn't neither.",
+                displayQuestion: "Identify the incorrect underlined part:<br>George <span class='ul-error'>has not</span> (A) completed the assignment <span class='ul-error'>yet</span> (B), and Maria <span class='ul-error'>hasn't</span> (C) <span class='ul-error'>neither</span> (D).",
+                options: [
+                    { key: "A", text: "has not" },
+                    { key: "B", text: "yet" },
+                    { key: "C", text: "hasn't" },
+                    { key: "D", text: "neither" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'George vẫn chưa hoàn thành bài tập về nhà, và Maria cũng không.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. has not: trợ động từ phủ định hiện tại hoàn thành.<br>B. yet: từ nhận biết đứng cuối câu phủ định hiện tại hoàn thành.<br>C. hasn't: trợ động từ phủ định lặp lại cho vế sau.<br>D. neither (adv): cũng không.",
+                    step3: "Đáp án đúng là D (neither) vì vi phạm cấu trúc đồng tình phủ định cuối câu. Ta có hai cách diễn đạt đồng tình phủ định: 'S + trợ động từ phủ định + either' hoặc 'Neither + trợ động từ khẳng định + S'. Do vế sau đã xuất hiện từ phủ định 'hasn't', ta không được dùng thêm từ mang nghĩa phủ định 'neither' nữa để tránh lỗi phủ định kép. Sửa 'neither' thành 'either'.",
+                    step4: "A, B, C phối hợp đúng ngữ pháp cấu trúc câu phủ định thì Hiện tại hoàn thành."
+                }
+            },
+            {
+                id: 72,
+                source: "Hà Nam",
+                sentence: "Products of this kind first became commercial available about a hundred years ago.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Products of <span class='ul-error'>this kind</span> (A) first <span class='ul-error'>became</span> (B) <span class='ul-error'>commercial</span> (C) <span class='ul-error'>available</span> (D) about a hundred years ago.",
+                options: [
+                    { key: "A", text: "this kind" },
+                    { key: "B", text: "became" },
+                    { key: "C", text: "commercial" },
+                    { key: "D", text: "available" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Các sản phẩm thuộc loại này lần đầu tiên có sẵn trên thị trường thương mại vào khoảng một trăm năm trước.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. this kind: loại này (số ít bổ nghĩa cụm từ).<br>B. became (v): trở nên (động từ liên kết chia quá khứ).<br>C. commercial (adj): thuộc về thương mại.<br>D. available (adj): có sẵn, sẵn có.",
+                    step3: "Đáp án đúng là C (commercial) vì lỗi vị trí từ loại. Trong câu này, 'available' là một tính từ chính đi sau động từ liên kết 'became'. Thành phần đứng chen vào giữa để bổ nghĩa giới hạn mức độ cho tính từ bắt buộc phải là một Trạng từ (adverb). Sửa tính từ 'commercial' thành trạng từ 'commercially'.",
+                    step4: "A đúng ngữ cảnh cụm danh từ, B chia quá khứ khớp mốc thời gian 'ago', D đúng tính từ đi sau liên động từ became."
+                }
+            },
+            {
+                id: 73,
+                source: "Hà Nam",
+                sentence: "Thanks to TV, that was invented many decades ago, people can enjoy a form of entertainment in an inexpensive and convenient way.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Thanks to TV, <span class='ul-error'>that</span> (A) was <span class='ul-error'>invented</span> (B) many decades ago, people can enjoy a form of entertainment in an <span class='ul-error'>inexpensive</span> (C) and <span class='ul-error'>convenient</span> (D) way.",
+                options: [
+                    { key: "A", text: "that" },
+                    { key: "B", text: "invented" },
+                    { key: "C", text: "inexpensive" },
+                    { key: "D", text: "convenient" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Nhờ có truyền hình, thứ được phát minh ra từ nhiều thập kỷ trước, mọi người có thể thưởng thức một hình thức giải trí theo một cách không tốn kém và thuận tiện.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. that: đại từ quan hệ thay thế tổng hợp.<br>B. invented (v): được phát minh (bị động quá khứ đơn).<br>C. inexpensive (adj): không đắt đỏ, rẻ.<br>D. convenient (adj): tiện lợi.",
+                    step3: "Đáp án đúng là A (that) vì vi phạm quy tắc dùng đại từ quan hệ. Vế câu chứa từ này nằm giữa hai dấu phẩy, tức là thuộc Mệnh đề quan hệ không xác định (Non-defining relative clause). Quy tắc tối quan trọng quy định không bao giờ được phép sử dụng đại từ 'that' sau dấu phẩy. Phải thay 'that' bằng đại từ chỉ vật là 'which'.",
+                    step4: "B đúng thể bị động quá khứ của mốc thời gian 'ago', C và D là các tính từ song hành cùng bổ nghĩa ngữ nghĩa cho cách thức 'way'."
+                }
+            },
+            {
+                id: 74,
+                source: "Hà Nam",
+                sentence: "Will you purchase the microwave oven advertising on TV now, Susan? asked Carol.",
+                displayQuestion: "Identify the incorrect underlined part:<br>\"Will you <span class='ul-error'>purchase</span> (A) the microwave oven <span class='ul-error'>advertising</span> (B) on TV <span class='ul-error'>now</span> (C), Susan?\" <span class='ul-error'>asked</span> (D) Carol.",
+                options: [
+                    { key: "A", text: "purchase" },
+                    { key: "B", text: "advertising" },
+                    { key: "C", text: "now" },
+                    { key: "D", text: "asked" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Cậu sẽ mua chiếc lò vi sóng được quảng cáo trên ti vi bây giờ chứ, Susan? Carol hỏi.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. purchase (v): mua sắm (nguyên mẫu sau Will).<br>B. advertising (v-ing): đang chủ động làm quảng cáo.<br>C. now (adv): bây giờ.<br>D. asked (v): đã hỏi (quá khứ kể chuyện).",
+                    step3: "Đáp án đúng là B (advertising) vì lỗi phân từ bổ nghĩa danh từ. Chiếc lò vi sóng ('the microwave oven') là vật vô tri vô giác, nó không thể tự thực hiện hành động 'quảng cáo' (chủ động -ing) mà phải nhận tác động 'được quảng cáo' từ con người (bị động). Đây là cấu trúc mệnh đề quan hệ rút gọn dạng bị động, nên phải sửa 'advertising' thành Quá khứ phân từ 'advertised'.",
+                    step4: "A đúng dạng sau động từ khuyết thiếu, C phù hợp bối cảnh lời thoại trực tiếp, D chia quá khứ tường thuật chuẩn."
+                }
+            },
+            {
+                id: 75,
+                source: "Hà Nam",
+                sentence: "Since his accident last week, Mr. Lee has suffered from constantly headaches.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>Since</span> (A) his accident last week, Mr. Lee <span class='ul-error'>has suffered</span> (B) from <span class='ul-error'>constantly</span> (C) <span class='ul-error'>headaches</span> (D).",
+                options: [
+                    { key: "A", text: "Since" },
+                    { key: "B", text: "has suffered" },
+                    { key: "C", text: "constantly" },
+                    { key: "D", text: "headaches" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Kể từ vụ tai nạn của ông ấy vào tuần trước, ông Lee đã phải chịu đựng những cơn đau đầu liên tục.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. Since (prep): kể từ khi (mốc thời gian quá khứ).<br>B. has suffered: đã chịu đựng (thì hiện tại hoàn thành đi với since).<br>C. constantly (adv): một cách liên tục (có đuôi -ly).<br>D. headaches (n): những cơn đau đầu.",
+                    step3: "Đáp án đúng là C (constantly) vì từ vị trí này đứng ngay trước và bổ nghĩa cho danh từ chỉ bệnh lý 'headaches'. Theo trật tự từ loại cơ bản, bổ nghĩa cho danh từ phải là một Tính từ (adjective). Do đó cần loại bỏ đuôi trạng từ '-ly', sửa 'constantly' thành tính từ 'constant'.",
+                    step4: "A đúng liên từ mốc thời gian, B chia chuẩn thì Hiện tại hoàn thành theo công thức của kể từ khi, D là danh từ số nhiều đếm được hợp lý."
+                }
+            },
+            {
+                id: 76,
+                source: "Hà Nam",
+                sentence: "The holiday turned out to be so disappointed that they decided to ask for their money back.",
+                displayQuestion: "Identify the incorrect underlined part:<br>The holiday <span class='ul-error'>turned out</span> (A) to be so <span class='ul-error'>disappointed</span> (B) <span class='ul-error'>that</span> (C) they decided to ask for <span class='ul-error'>their money back</span> (D).",
+                options: [
+                    { key: "A", text: "turned out" },
+                    { key: "B", text: "disappointed" },
+                    { key: "C", text: "that" },
+                    { key: "D", text: "their money back" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Chuyến đi nghỉ hóa ra lại đáng thất vọng đến nỗi họ đã quyết định yêu cầu đòi lại tiền của mình.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. turned out: hóa ra là (quá khứ kể chuyện).<br>B. disappointed (adj-ed): cảm thấy bị thất vọng (thường chỉ cảm xúc người).<br>C. that: từ nối mệnh đề chỉ kết quả so... that.<br>D. their money back: lấy lại tiền của họ.",
+                    step3: "Đáp án đúng là B (disappointed) vì lỗi dùng sai tính từ đuôi -ed/-ing. Đối tượng chính được mô tả tính chất ở đây là 'The holiday' (chuyến nghỉ mát - sự vật), nó mang bản chất tạo ra cảm giác thất vọng cho người khác chứ tự nó không tự cảm nhận được. Vì thế ta phải dùng tính từ mang tính chủ động bản chất là tính từ đuôi '-ing'. Sửa 'disappointed' thành 'disappointing'.",
+                    step4: "A dùng đúng cụm động từ quá khứ, C tạo lập đúng cặp từ hệ quả 'so... that', D cấu tạo cụm danh từ hoàn toàn chính xác."
+                }
+            },
+            {
+                id: 77,
+                source: "Hà Nam",
+                sentence: "As a matter of fact, the effective of learning with computers depends on many factors.",
+                displayQuestion: "Identify the incorrect underlined part:<br>As a matter of fact, the <span class='ul-error'>effective</span> (A) of <span class='ul-error'>learning</span> (B) with computers <span class='ul-error'>depends on</span> (C) many <span class='ul-error'>factors</span> (D).",
+                options: [
+                    { key: "A", text: "effective" },
+                    { key: "B", text: "learning" },
+                    { key: "C", text: "depends on" },
+                    { key: "D", text: "factors" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Cực kỳ thực tế là, hiệu quả của việc học tập với máy tính phụ thuộc vào rất nhiều yếu tố.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. effective (adj): có hiệu quả.<br>B. learning (v-ing): việc học tập (danh động từ sau giới từ of).<br>C. depends on (v): phụ thuộc vào (chia số ít).<br>D. factors (n): các yếu tố (danh từ số nhiều sau many).",
+                    step3: "Đáp án đúng là A (effective) vì vị trí này đứng sau mạo từ xác định 'the' và đứng đầu câu làm vị trí trung tâm của cụm Chủ ngữ trước giới từ 'of'. Do vậy vị trí này bắt buộc phải là một Danh từ (noun). Ta phải biến đổi tính từ 'effective' thành danh từ tương ứng là 'effectiveness' (sự hiệu quả/hiệu lực).",
+                    step4: "B đúng dạng danh động từ, C chia động từ số ít tương thích theo danh từ trừu tượng, D đúng số nhiều sau danh từ chỉ số lượng 'many'."
+                }
+            },
+            {
+                id: 78,
+                source: "Hà Nam",
+                sentence: "The type of jazz known as swing was introduced by Duke Ellington when he wrote and records It Don't Mean a Thing If It Ain't Got That Swing.",
+                displayQuestion: "Identify the incorrect underlined part:<br>The type of jazz <span class='ul-error'>known as</span> (A) “swing\" <span class='ul-error'>was introduced</span> (B) by Duke Ellington when he <span class='ul-error'>wrote</span> (C) and <span class='ul-error'>records</span> (D) “It Don't Mean a Thing If It Ain't Got That Swing\".",
+                options: [
+                    { key: "A", text: "known as" },
+                    { key: "B", text: "was introduced" },
+                    { key: "C", text: "wrote" },
+                    { key: "D", text: "records" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Loại nhạc jazz được biết đến với cái tên \"swing\" đã được giới thiệu bởi Duke Ellington khi ông viết và thu âm ca khúc \"It Don't Mean a Thing If It Ain't Got That Swing\".'",
+                    step2: "Phân tích các từ gạch chân:<br>A. known as: được biết đến như là (rút gọn mệnh đề quan hệ dạng bị động).<br>B. was introduced: đã được giới thiệu (quá khứ đơn bị động).<br>C. wrote (v): đã viết (quá khứ đơn của write).<br>D. records (v): thu âm (chia hiện tại đơn thêm -s).",
+                    step3: "Đáp án đúng là D (records) vì vi phạm quy tắc đồng dạng thời thì trong câu kể hành động song hành. Hai hành động sáng tác sáng tác 'wrote' và thu âm 'records' được kết nối trực tiếp bằng liên từ 'and', diễn ra cùng một thời điểm trong lịch sử quá khứ. Do đó động từ 'records' bắt buộc phải chia ở thì Quá khứ đơn đồng bộ. Sửa 'records' thành 'recorded'.",
+                    step4: "A đúng dạng rút gọn nghĩa bị động, B chia chuẩn bị động số ít quá khứ, C là dạng quá khứ bất quy tắc chính xác."
+                }
+            },
+            {
+                id: 79,
+                source: "Hà Nam",
+                sentence: "I’d like to go out for dinner, but I don't feel like to eat out tonight.",
+                displayQuestion: "Identify the incorrect underlined part:<br>I’d like <span class='ul-error'>to go out</span> (A) <span class='ul-error'>for</span> (B) dinner, but I don't feel like <span class='ul-error'>to eat</span> (C) out <span class='ul-error'>tonight</span> (D).",
+                options: [
+                    { key: "A", text: "to go out" },
+                    { key: "B", text: "for" },
+                    { key: "C", text: "to eat" },
+                    { key: "D", text: "tonight" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Mình muốn đi ra ngoài ăn tối, nhưng mình không cảm thấy hứng thú với việc đi ăn tiệm tối nay.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. to go out: đi ra ngoài (cấu trúc would like + to V).<br>B. for: dành cho bữa tối.<br>C. to eat: động từ nguyên mẫu có to.<br>D. tonight (adv): tối nay mốc tương lai gần.",
+                    step3: "Đáp án đúng là C (to eat) vì sai cấu trúc ngữ pháp đi kèm cụm từ chỉ cảm xúc. Ta có cấu trúc quán ngữ cố định: 'feel like + V-ing' (có hứng thú, muốn làm việc gì đó ngay lúc này). Do đó ta phải chuyển đổi từ dạng 'to eat' thành danh động từ 'eating'.",
+                    step4: "A đúng dạng sau cụm từ mong muốn, B đúng giới từ mục đích bữa ăn, D đúng trạng từ chỉ thời gian."
+                }
+            },
+            {
+                id: 80,
+                source: "Cần Thơ",
+                sentence: "Nam asked Mai what can he do to help her.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Nam <span class='ul-error'>asked</span> (A) Mai <span class='ul-error'>what</span> (B) <span class='ul-error'>can he</span> (C) do <span class='ul-error'>to help</span> (D) her.",
+                options: [
+                    { key: "A", text: "asked" },
+                    { key: "B", text: "what" },
+                    { key: "C", text: "can he" },
+                    { key: "D", text: "to help" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Nam đã hỏi Mai xem anh ấy có thể làm gì để giúp đỡ cô ấy.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. asked (v): đã hỏi (động từ tường thuật quá khứ).<br>B. what: từ nghi vấn dẫn đề câu hỏi Wh-question.<br>C. can he: trợ động từ khuyết thiếu đặt trước chủ ngữ.<br>D. to help: để giúp đỡ (chỉ mục đích).",
+                    step3: "Đáp án đúng là C (can he) vì đây là câu gián tiếp kể lại (Reported Speech) dạng câu hỏi có từ để hỏi. Quy tắc bắt buộc khi chuyển sang gián tiếp bao gồm: (1) lùi thì của động từ ('can' phải lùi về thành 'could'); (2) Đổi trật tự từ trở lại dạng câu khẳng định thông thường, tức là chủ ngữ đứng trước động từ. Sửa 'can he' thành 'he could'.",
+                    step4: "A đúng dạng từ kể chuyện, B đúng từ để hỏi nội dung, D đúng mục đích hành động."
+                }
+            },
+            {
+                id: 81,
+                source: "Cần Thơ",
+                sentence: "I have so much money that I don't know What do with it.",
+                displayQuestion: "Identify the incorrect underlined part:<br>I have <span class='ul-error'>so much</span> (A) money <span class='ul-error'>that</span> (B) I <span class='ul-error'>don't know</span> (C) <span class='ul-error'>What do</span> (D) with it.",
+                options: [
+                    { key: "A", text: "so much" },
+                    { key: "B", text: "that" },
+                    { key: "C", text: "don't know" },
+                    { key: "D", text: "What do" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Tôi có nhiều tiền đến mức tôi không biết phải làm gì với số tiền đó nữa.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. so much: nhiều đến nỗi (đi với danh từ không đếm được money).<br>B. that: mệnh đề kết quả của cấu trúc so... that.<br>C. don't know: không biết (hiện tại phủ định).<br>D. What do: từ để hỏi đi kèm động từ thường.",
+                    step3: "Đáp án đúng là D (What do) vì sai cấu trúc rút gọn mệnh đề danh từ. Khi muốn diễn đạt ý 'làm cái gì/như thế nào', ta áp dụng cấu trúc: 'Từ để hỏi + to + Động từ nguyên mẫu' (Wh-question + to-V). Do đó ta phải sửa cụm 'What do' thành 'what to do'.",
+                    step4: "A dùng đúng lượng từ cho tiền bạc, B tạo liên kết chuẩn xác mệnh đề kết quả, C chia đúng dạng phủ định ngôi thứ nhất."
+                }
+            },
+            {
+                id: 82,
+                source: "Cần Thơ",
+                sentence: "In spite of the danger, they managed to cross the rive on the night.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>In spite of</span> (A) the danger, they <span class='ul-error'>managed</span> (B) <span class='ul-error'>to cross</span> (C) the river <span class='ul-error'>on the night</span> (D).",
+                options: [
+                    { key: "A", text: "In spite of" },
+                    { key: "B", text: "managed" },
+                    { key: "C", text: "to cross" },
+                    { key: "D", text: "on the night" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bất chấp nguy hiểm, họ đã xoay sở thành công vượt qua con sông vào ban đêm.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. In spite of (prep): mặc dù, bất chấp (sau là danh từ).<br>B. managed (v): đã xoay sở làm được (quá khứ).<br>C. to cross: vượt qua (manage + to V).<br>D. on the night: trạng từ chỉ thời gian ban đêm.",
+                    step3: "Đáp án đúng là D (on the night) vì sử dụng sai giới từ chỉ thời gian trong ngày mang tính tổng quát chung chung. Để nói cụm trạng ngữ 'vào ban đêm', tiếng Anh sử dụng cụm cố định duy nhất là 'at night' (hoặc nếu nói trong đêm cụ thể có diễn biến lâu dài thì dùng 'during the night'). Sửa thành 'at night'.",
+                    step4: "A đúng vì theo sau là cụm danh từ 'the danger', B và C chia đúng dạng mẫu động từ xoay sở."
+                }
+            },
+            {
+                id: 83,
+                source: "Cần Thơ",
+                sentence: "Because of Ann's English was poor, she couldn't pass the final exam.",
+                displayQuestion: "Identify the incorrect underlined part:<br><span class='ul-error'>Because of</span> (A) Ann's English <span class='ul-error'>was</span> (B) poor, she <span class='ul-error'>couldn't</span> (C) pass the final <span class='ul-error'>exam</span> (D).",
+                options: [
+                    { key: "A", text: "Because of" },
+                    { key: "B", text: "was" },
+                    { key: "C", text: "couldn't" },
+                    { key: "D", text: "exam" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bởi vì tiếng Anh của Ann rất kém, cô ấy đã không thể vượt qua kỳ thi tốt nghiệp cuối khóa.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. Because of (prep): bởi vì (theo sau là cụm danh từ).<br>B. was (v): là/thì (động từ to-be chia số ít quá khứ).<br>C. couldn't (v): đã không thể (quá khứ của can't).<br>D. exam (n): bài thi.",
+                    step3: "Đáp án đúng là A (Because of) vì lỗi dùng từ loại kết nối vế câu. Quan sát vế câu ngay sau vị trí này: 'Ann's English was poor' có đầy đủ Chủ ngữ (Ann's English) và Động từ chia chính thức (was) tạo thành một mệnh đề (Clause). Do vậy, ta không được dùng giới từ 'Because of' mà phải dùng liên từ 'Because'.",
+                    step4: "B chia chuẩn theo danh từ không đếm được ngôn ngữ, C đúng thì quá khứ tương thích logic hệ quả."
+                }
+            },
+            {
+                id: 84,
+                source: "Cần Thơ",
+                sentence: "John asked me whether did I liked his new motorbike.",
+                displayQuestion: "Identify the incorrect underlined part:<br>John <span class='ul-error'>asked</span> (A) me <span class='ul-error'>whether</span> (B) <span class='ul-error'>did I liked</span> (C) his new <span class='ul-error'>motorbike</span> (D).",
+                options: [
+                    { key: "A", text: "asked" },
+                    { key: "B", text: "whether" },
+                    { key: "C", text: "did I liked" },
+                    { key: "D", text: "motorbike" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'John đã hỏi tôi liệu rằng tôi có thích chiếc xe máy mới của cậu ấy không.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. asked (v): đã hỏi (tường thuật quá khứ).<br>B. whether (conj): liệu rằng (từ nối câu hỏi Yes/No gián tiếp).<br>C. did I liked: cấu trúc mượn trợ động từ đảo ngữ đứng trước.<br>D. motorbike (n): chiếc xe máy.",
+                    step3: "Đáp án đúng là C (did I liked). Khi chuyển câu hỏi Yes/No từ trực tiếp sang gián tiếp sử dụng liên từ 'if/whether', câu hỏi phải biến đổi mất trợ động từ đảo ngữ 'did' và quay trở lại cấu trúc câu khẳng định bình thường (Chủ ngữ + Động từ lùi thì). Sửa cụm sai này thành: 'I liked'.",
+                    step4: "A đúng từ dẫn gián tiếp, B dùng đúng liên từ nghi vấn phụ, D danh từ số ít chuẩn xác."
+                }
+            },
+            {
+                id: 85,
+                source: "Cần Thơ",
+                sentence: "I didn't understand all the teacher's question yesterday.",
+                displayQuestion: "Identify the incorrect underlined part:<br>I <span class='ul-error'>didn't</span> (A) <span class='ul-error'>understand</span> (B) all the teacher's <span class='ul-error'>question</span> (C) <span class='ul-error'>yesterday</span> (D).",
+                options: [
+                    { key: "A", text: "didn't" },
+                    { key: "B", text: "understand" },
+                    { key: "C", text: "question" },
+                    { key: "D", text: "yesterday" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Tôi đã không hiểu tất cả các câu hỏi của giáo viên ngày hôm qua.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. didn't: trợ động từ phủ định quá khứ đơn.<br>B. understand (v): hiểu (nguyên mẫu sau didn't).<br>C. question (n): câu hỏi (danh từ số ít đứng trần).<br>D. yesterday (adv): ngày hôm qua.",
+                    step3: "Đáp án đúng là C (question) vì đi kèm từ chỉ định định lượng toàn bộ số nhiều 'all the'. Theo ngữ pháp quy định, 'all the' đi với danh từ đếm được bắt buộc danh từ đó phải ở dạng số nhiều (plural noun) biểu đạt ý nghĩa tổng thể. Sửa danh từ số ít 'question' thành dạng số nhiều 'questions'.",
+                    step4: "A, B, D kết hợp chặt chẽ tạo thành cấu trúc câu phủ định quá khứ đơn cực kỳ chính xác dựa vào dấu hiệu yesterday."
+                }
+            },
+            {
+                id: 86,
+                source: "Cần Thơ",
+                sentence: "We usually go to our home village at least once a week on summer.",
+                displayQuestion: "Identify the incorrect underlined part:<br>We <span class='ul-error'>usually</span> (A) go to <span class='ul-error'>our home village</span> (B) at least once a week <span class='ul-error'>on</span> (C) <span class='ul-error'>summer</span> (D).",
+                options: [
+                    { key: "A", text: "usually" },
+                    { key: "B", text: "our home village" },
+                    { key: "C", text: "on" },
+                    { key: "D", text: "summer" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Chúng tôi thường đi về quê hương của mình ít nhất một lần một tuần vào mùa hè.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. usually (adv): trạng từ tần suất hiện tại đơn.<br>B. our home village: ngôi làng quê hương của chúng tôi.<br>C. on (prep): giới từ chỉ ngày.<br>D. summer (n): mùa hè.",
+                    step3: "Đáp án đúng là C (on) vì sai quy tắc dùng giới từ thời gian. Đối với các mùa lớn trong năm (summer, winter, spring, autumn), ngữ pháp tiếng Anh quy định bắt buộc phải đi kèm giới từ 'in'. Sửa giới từ 'on' thành 'in'.",
+                    step4: "A bổ nghĩa đúng thì, B cụm danh từ sở hữu chuẩn, D danh từ chỉ mùa chính xác."
+                }
+            },
+            {
+                id: 87,
+                source: "Cần Thơ",
+                sentence: "Your brother seldomly goes to work by bus, does he?",
+                displayQuestion: "Identify the incorrect underlined part:<br>Your brother <span class='ul-error'>seldomly</span> (A) <span class='ul-error'>goes to work</span> (B) <span class='ul-error'>by bus</span> (C), <span class='ul-error'>does he</span> (D)?",
+                options: [
+                    { key: "A", text: "seldomly" },
+                    { key: "B", text: "goes to work" },
+                    { key: "C", text: "by bus" },
+                    { key: "D", text: "does he" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Anh trai của bạn hiếm khi đi làm bằng xe buýt, có phải không?'",
+                    step2: "Phân tích các từ gạch chân:<br>A. seldomly (adv): từ viết sai chính tả ngữ pháp.<br>B. goes to work: đi làm (chia ngôi số ít theo your brother).<br>C. by bus: bằng xe buýt (chỉ phương tiện).<br>D. does he: đuôi câu hỏi đuôi.",
+                    step3: "Đáp án đúng là A (seldomly). Bản thân từ gốc 'seldom' (hiếm khi) đã là một trạng từ chỉ tần suất nguyên bản mang nghĩa phủ định sẵn, trong tiếng Anh không tồn tại từ cấu tạo thêm đuôi -ly thành 'seldomly'. Do đó ta phải sửa lại bỏ đuôi ly thành từ đúng là 'seldom'.",
+                    step4: "B chia hòa hợp chủ vị, C đúng cụm phương tiện giao thông, D câu hỏi đuôi dạng khẳng định vì vế trước chứa từ mang nghĩa phủ định 'seldom'."
+                }
+            },
+            {
+                id: 88,
+                source: "Cần Thơ",
+                sentence: "Kangaroos, that can be seen everywhere in Australia, have long tails.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Kangaroos, <span class='ul-error'>that</span> (A) can be <span class='ul-error'>seen</span> (B) everywhere <span class='ul-error'>in</span> (C) Australia, <span class='ul-error'>have</span> (D) long tails.",
+                options: [
+                    { key: "A", text: "that" },
+                    { key: "B", text: "seen" },
+                    { key: "C", text: "in" },
+                    { key: "D", text: "have" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Chuột túi, loài động vật có thể được nhìn thấy ở khắp mọi nơi tại nước Úc, có những chiếc đuôi rất dài.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. that: đại từ quan hệ thay thế đa năng.<br>B. seen (v): nhìn thấy (bị động modal verb: can be + V3).<br>C. in (prep): giới từ chỉ quốc gia lớn.<br>D. have (v): có (chia số nhiều theo Kangaroos).",
+                    step3: "Đáp án đúng là A (that). Tương tự như câu 73, vế câu chứa đại từ này nằm giữa hai dấu phẩy bổ trợ thông tin thêm cho danh từ riêng, đây là Mệnh đề quan hệ không xác định. Mạo từ quan hệ 'that' bị cấm hoàn toàn không được đứng sau dấu phẩy. Cần sửa 'that' thành đại từ chỉ vật động vật là 'which'.",
+                    step4: "B đúng thể bị động năng lực, C đúng giới từ địa lý châu lục, D chia động từ hợp ngôi số nhiều."
+                }
+            },
+            {
+                id: 89,
+                source: "Bình Phước",
+                sentence: "I wish my relative don't live too far from me.",
+                displayQuestion: "Identify the incorrect underlined part:<br>I <span class='ul-error'>wish</span> (A) my relative <span class='ul-error'>don't</span> (B) live <span class='ul-error'>too far</span> (C) <span class='ul-error'>from me</span> (D).",
+                options: [
+                    { key: "A", text: "wish" },
+                    { key: "B", text: "don't" },
+                    { key: "C", text: "too far" },
+                    { key: "D", text: "from me" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Ước gì người thân của tôi không sống quá xa tôi như bây giờ.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. wish (v): ước muốn ở hiện tại.<br>B. don't (trợ động từ hiện tại đơn phủ định).<br>C. too far: quá xa.<br>D. from me: cách xa khỏi tôi.",
+                    step3: "Đáp án đúng là B (don't) vì sai quy tắc chia động từ của câu điều ước trái thực tế ở hiện tại (Wish loại 2). Ngữ pháp quy định mệnh đề đứng sau động từ 'wish' thể hiện mong ước không có thật ở hiện tại phải lùi thì về Quá khứ đơn (Past Simple). Do đó trợ động từ phủ định 'don't' phải đổi thành 'didn't'.",
+                    step4: "A chia đúng ngôi thứ nhất, C và D đúng cụm trạng từ khoảng cách."
+                }
+            },
+            {
+                id: 90,
+                source: "Bình Phước",
+                sentence: "Would you mind if I take some photos on the way to the city center?",
+                displayQuestion: "Identify the incorrect underlined part:<br>Would you <span class='ul-error'>mind if</span> (A) I <span class='ul-error'>take</span> (B) some <span class='ul-error'>photos</span> (C) on the way to the city <span class='ul-error'>center</span> (D)?",
+                options: [
+                    { key: "A", text: "mind if" },
+                    { key: "B", text: "take" },
+                    { key: "C", text: "some photos" },
+                    { key: "D", text: "center" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bạn có phiền không nếu tôi chụp một vài bức ảnh trên đường đi vào trung tâm thành phố?'",
+                    step2: "Phân tích các từ gạch chân:<br>A. mind if: phiền nếu như (nằm trong cấu trúc xin phép lịch sự).<br>B. take (v): động từ chụp ảnh chia nguyên mẫu hiện tại.<br>C. some photos: một vài bức ảnh (số nhiều đếm được sau some).<br>D. center (n): trung tâm.",
+                    step3: "Đáp án đúng là B (take) vì vi phạm cấu trúc giả định của lời xin phép lịch sự khách sáo. Ta có công thức: 'Would you mind if + S + V-quá-khứ-đơn' (trái ngược với Do you mind if + S + V-hiện-tại). Vì câu bắt đầu bằng từ quá khứ khuyết thiếu 'Would', ta bắt buộc phải lùi động từ 'take' thành dạng quá khứ của nó là 'took'.",
+                    step4: "A đúng từ cấu tạo mẫu câu hỏi, C đúng lượng từ và danh từ đếm được số nhiều có quy tắc đuôi -s."
+                }
+            },
+            {
+                id: 91,
+                source: "Bình Phước",
+                sentence: "What is impressed you most at the exhibition you went to last Sunday.",
+                displayQuestion: "Identify the incorrect underlined part:<br>What <span class='ul-error'>is impressed</span> (A) you <span class='ul-error'>most at</span> (B) the exhibition you <span class='ul-error'>went to</span> (C) <span class='ul-error'>last Sunday</span> (D).",
+                options: [
+                    { key: "A", text: "is impressed" },
+                    { key: "B", text: "most at" },
+                    { key: "C", text: "went to" },
+                    { key: "D", text: "last Sunday" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Điều gì đã làm bạn ấn tượng nhất tại buổi triển lãm mà bạn đã đến xem vào Chủ Nhật tuần trước?'",
+                    step2: "Phân tích các từ gạch chân:<br>A. is impressed: cấu trúc bị động thì hiện tại hoặc viết sai thể chủ động quá khứ.<br>B. most at: nhất tại địa điểm nào.<br>C. went to: đã đi tới (quá khứ đơn).<br>D. last Sunday: Chủ Nhật trước (dấu hiệu quá khứ đơn).",
+                    step3: "Đáp án đúng là A (is impressed) vì sai cấu trúc câu chủ động làm chủ ngữ hỏi trực tiếp ở quá khứ đơn. Dựa vào từ chỉ thời gian 'last Sunday' và mệnh đề phụ 'you went to', câu này hoàn toàn là câu hỏi kể về sự việc đã kết thúc. Chủ thể 'What' đóng vai trò chủ ngữ tạo ra hành động gây ấn tượng (chủ động) lên tân ngữ 'you'. Ta chỉ cần chia động từ thường ở quá khứ đơn. Sửa 'is impressed' thành từ đơn 'impressed'.",
+                    step4: "B, C, D hoàn toàn ăn khớp logic mốc thời gian quá khứ kể chuyện."
+                }
+            },
+            {
+                id: 92,
+                source: "Bình Phước",
+                sentence: "They never understand what their teacher says, don't they?",
+                displayQuestion: "Identify the incorrect underlined part:<br>They <span class='ul-error'>never</span> (A) <span class='ul-error'>understand</span> (B) what their teacher <span class='ul-error'>says</span> (C), <span class='ul-error'>don't they</span> (D)?",
+                options: [
+                    { key: "A", text: "never" },
+                    { key: "B", text: "understand" },
+                    { key: "C", text: "says" },
+                    { key: "D", text: "don't they" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Họ không bao giờ hiểu những gì giáo viên của họ nói, có phải không?'",
+                    step2: "Phân tích các từ gạch chân:<br>A. never (adv): không bao giờ (mang nghĩa phủ định).<br>B. understand (v): hiểu (nguyên mẫu ngôi số nhiều they).<br>C. says (v): nói (chia ngôi số ít theo their teacher).<br>D. don't they: phần hỏi đuôi phủ định.",
+                    step3: "Đáp án đúng là D (don't they) vì lỗi nguyên tắc thiết lập Câu hỏi đuôi (Tag Question). Quy định căn bản: nếu vế câu nhận định chính mang nghĩa khẳng định thì phần đuôi phủ định và ngược lại. Ở đây vế đầu chứa phó từ bán phủ định tuyệt đối 'never' (không bao giờ), làm cho cả vế câu chính mang thuộc tính phủ định ngầm. Do đó, phần câu hỏi đuôi phía sau buộc phải ở dạng khẳng định. Sửa 'don't they' thành 'do they'.",
+                    step4: "A, B, C chia hoàn toàn chính xác theo các quy tắc hòa hợp chủ vị hiện tại đơn từng vế."
+                }
+            },
+            {
+                id: 93,
+                source: "Bình Phước",
+                sentence: "The stamp collector said he was collecting stamps because he would attend a stamp contest next year.",
+                displayQuestion: "Identify the incorrect underlined part:<br>The stamp collector <span class='ul-error'>said</span> (A) he <span class='ul-error'>was collecting</span> (B) stamps because he <span class='ul-error'>would attend</span> (C) a stamp contest <span class='ul-error'>next year</span> (D).",
+                options: [
+                    { key: "A", text: "said" },
+                    { key: "B", text: "was collecting" },
+                    { key: "C", text: "would attend" },
+                    { key: "D", text: "next year" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Người sưu tập tem nói rằng anh ấy đang thu thập tem vì anh ấy sẽ tham gia một cuộc thi đấu tem vào năm sau.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. said (v): đã nói (từ dẫn quá khứ).<br>B. was collecting: đang thu thập tem (quá khứ tiếp diễn lùi thì từ hiện tại tiếp diễn).<br>C. would attend: sẽ tham dự (lùi thì từ will attend tương lai trong quá khứ).<br>D. next year: năm tới.",
+                    step3: "Đáp án đúng là D (next year) vì vi phạm quy tắc chuyển đổi trạng ngữ chỉ thời gian trong câu gián tiếp (Reported Speech). Khi động từ tường thuật chính là 'said' (quá khứ) và các động từ bên trong đã được lùi thì hệ thống đầy đủ ('was', 'would'), trạng từ chỉ tương lai 'next year' bắt buộc phải đổi thành cụm tương ứng là 'the next year' hoặc 'the following year'. Biển giữ nguyên 'next year' là sai.",
+                    step4: "A, B, C tuân thủ hoàn hảo tất cả các bước lùi thì ngữ pháp gián tiếp."
+                }
+            },
+            {
+                id: 94,
+                source: "Bình Phước",
+                sentence: "If there will be too much exhausted fume in the air, our breath will be badly affected.",
+                displayQuestion: "Identify the incorrect underlined part:<br>If there <span class='ul-error'>will be</span> (A) too much <span class='ul-error'>exhausted</span> (B) fume in the air, our breath <span class='ul-error'>will be</span> (C) <span class='ul-error'>badly</span> (D) affected.",
+                options: [
+                    { key: "A", text: "will be" },
+                    { key: "B", text: "exhausted" },
+                    { key: "C", text: "will be" },
+                    { key: "D", text: "badly" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Nếu có quá nhiều khí thải trong không khí, hơi thở và hệ hô hấp của chúng ta sẽ bị ảnh hưởng nghiêm trọng.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. will be: động từ chia tương lai đơn.<br>B. exhausted (adj): kiệt sức/khí thải.<br>C. will be: sẽ bị (bị động mệnh đề chính).<br>D. badly (adv): một cách tồi tệ/nghiêm trọng (bổ nghĩa phân từ affected).",
+                    step3: "Đáp án đúng là A (will be) vì lỗi chia động từ trong mệnh đề điều kiện của Câu điều kiện loại 1 (Conditional Sentence Type 1) diễn tả sự việc có thể xảy ra ở hiện tại/tương lai. Quy tắc nghiêm ngặt quy định: mệnh đề chứa chữ 'If' chỉ được chia ở thì Hiện tại đơn (Present Simple), tuyệt đối không được dùng trợ động từ tương lai 'will' tại đây. Sửa 'will be' thành 'is' (vì chia theo chủ ngữ logic too much... không đếm được).",
+                    step4: "C đúng thì tương lai mệnh đề chính, D đúng từ loại trạng từ bổ nghĩa động từ bị động."
+                }
+            },
+            {
+                id: 95,
+                source: "Bình Phước",
+                sentence: "By whom was the famous song White Christmas write?",
+                displayQuestion: "Identify the incorrect underlined part:<br>By <span class='ul-error'>whom</span> (A) <span class='ul-error'>was</span> (B) the famous song \"White Christmas\" <span class='ul-error'>write</span> (C)?<br><em>(Note: options letter match the original structure)</em>",
+                options: [
+                    { key: "A", text: "whom" },
+                    { key: "B", text: "was" },
+                    { key: "C", text: "write" },
+                    { key: "D", text: "No error / missing marker" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bởi ai mà ca khúc nổi tiếng \"White Christmas\" đã được viết ra?'",
+                    step2: "Phân tích các từ gạch chân theo thứ tự cấu trúc cú pháp câu hỏi bị động:<br>A. whom: đại từ đại diện tân ngữ chỉ người sau giới từ By.<br>B. was: trợ động từ to-be quá khứ số ít đảo lên trước chủ ngữ.<br>C. write (v): động từ thường nguyên mẫu viết.",
+                    step3: "Đáp án đúng là C (write) vì đây là cấu trúc câu hỏi đảo của Thể bị động thì quá khứ đơn ('was + S + V3/V-ed'). Động từ hành động 'write' bắt buộc phải được đưa về dạng Quá khứ phân từ hai (Past Participle). Sửa động từ 'write' thành từ chuẩn 'written'.",
+                    step4: "A đúng ngữ pháp đại từ tân ngữ đi trực tiếp sau giới từ, B chia số ít khớp chủ ngữ bài hát 'White Christmas'."
+                }
+            },
+            {
+                id: 96,
+                source: "Bình Thuận",
+                sentence: "Would you like me helping you with your homework?",
+                displayQuestion: "Identify the incorrect underlined part:<br>Would you <span class='ul-error'>like</span> (A) me <span class='ul-error'>helping</span> (B) you <span class='ul-error'>with</span> (C) your <span class='ul-error'>homework</span> (D)?",
+                options: [
+                    { key: "A", text: "like" },
+                    { key: "B", text: "helping" },
+                    { key: "C", text: "with" },
+                    { key: "D", text: "homework" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bạn có muốn mình giúp một tay làm bài tập về nhà của bạn không?'",
+                    step2: "Phân tích các từ gạch chân:<br>A. like (v): động từ chính trong cụm mời mọc cấu trúc would like.<br>B. helping (v-ing): danh động từ đuôi -ing.<br>C. with (prep): giới từ đi kèm cấu trúc giúp đỡ việc gì.<br>D. homework (n): bài tập về nhà (danh từ không đếm được).",
+                    step3: "Đáp án đúng là B (helping) vì lỗi sai dạng thức cấu trúc của động từ theo sau. Cấu trúc đề nghị, mong muốn ai đó làm việc gì lịch sự quy định: 'Would you like + someone + to-V (nguyên mẫu có to)'. Do vậy, ta phải biến đổi dạng đuôi -ing 'helping' thành động từ nguyên mẫu có to là 'to help'.",
+                    step4: "A đúng cấu trúc từ đề xuất, C đúng giới từ trong cụm 'help someone with something', D đúng danh từ số ít không đếm được."
+                }
+            },
+            {
+                id: 97,
+                source: "Bình Thuận",
+                sentence: "Fish must keep in a refrigerator or it will spoil.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Fish <span class='ul-error'>must</span> (A) <span class='ul-error'>keep</span> (B) in a refrigerator <span class='ul-error'>or</span> (C) it <span class='ul-error'>will spoil</span> (D).",
+                options: [
+                    { key: "A", text: "must" },
+                    { key: "B", text: "keep" },
+                    { key: "C", text: "or" },
+                    { key: "D", text: "will spoil" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Cá phải được giữ bảo quản trong tủ lạnh nếu không nó sẽ bị ươn, hỏng.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. must (modal verb): phải (chỉ sự bắt buộc tính chất ép buộc).<br>B. keep (v): giữ, bảo quản (động từ nguyên mẫu thể chủ động).<br>C. or (conj): liên từ hoặc, nếu không thì.<br>D. will spoil: sẽ hỏng (tương lai đơn).",
+                    step3: "Đáp án đúng là B (keep) vì lỗi thể câu (Active vs Passive). Chủ ngữ đứng đầu câu là 'Fish' (con cá - vật phẩm đồ ăn), nó không tự thực hiện hành động cất giữ, bảo quản chính nó được mà phải được con người bảo quản (mang ý nghĩa bị động hoàn toàn). Cấu trúc bị động của động từ khuyết thiếu là: 'must + be + V3/V-ed'. Do đó, sửa từ 'keep' thành cụm bị động chuẩn xác: 'be kept'.",
+                    step4: "A biểu thị đúng tầm quan trọng an toàn thực phẩm, C dùng đúng từ nối cảnh báo hậu quả hệ quả trái ngược."
+                }
+            },
+            {
+                id: 98,
+                source: "Bình Thuận",
+                sentence: "Tom is always forget his keys and that really annoys me.",
+                displayQuestion: "Identify the incorrect underlined part:<br>Tom <span class='ul-error'>is</span> (A) always <span class='ul-error'>forget</span> (B) his keys <span class='ul-error'>and</span> (C) that really <span class='ul-error'>annoys</span> (D) me.",
+                options: [
+                    { key: "A", text: "is" },
+                    { key: "B", text: "forget" },
+                    { key: "C", text: "and" },
+                    { key: "D", text: "annoys" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Tom suốt ngày lúc nào cũng quên chìa khóa của cậu ấy và điều đó thực sự làm tôi bực mình.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. is (v): động từ to-be chia số ít theo Tom.<br>B. forget (v): động từ thường quên nguyên mẫu.<br>C. and: từ nối kết quả vế sau.<br>D. annoys (v): làm phiền, gây khó chịu (chia số ít theo đại từ thay thế mệnh đề 'that').",
+                    step3: "Đáp án đúng là B (forget) vì sai cấu trúc diễn đạt ý phàn nàn tức giận. Khi muốn thể hiện thái độ bực bội, phàn nàn về một thói quen xấu lặp đi lặp lại của ai đó gây khó chịu cho mình, ngữ pháp tiếng Anh sử dụng cấu trúc đặc biệt: 'S + to be + always + V-ing'. Sự xuất hiện của 'is always' ở đây yêu cầu động từ 'forget' phải chuyển sang đuôi -ing. Sửa 'forget' thành 'forgetting'.",
+                    step4: "A định vị đúng trợ động từ to-be, C nối vế câu chuẩn, D chia đúng ngôi số ít theo hành động vế trước đại diện."
+                }
+            },
+            {
+                id: 99,
+                source: "Bình Thuận",
+                sentence: "She spends her free time to visit galleries and museums.",
+                displayQuestion: "Identify the incorrect underlined part:<br>She <span class='ul-error'>spends</span> (A) her free time <span class='ul-error'>to visit</span> (B) galleries <span class='ul-error'>and</span> (C) <span class='ul-error'>museums</span> (D).",
+                options: [
+                    { key: "A", text: "spends" },
+                    { key: "B", text: "to visit" },
+                    { key: "C", text: "and" },
+                    { key: "D", text: "museums" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Cô ấy dành toàn bộ thời gian rảnh rỗi của mình để đi tham quan các phòng triển lãm nghệ thuật và bảo tàng.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. spends (v): tiêu tốn/dành ra (chia số ít theo She).<br>B. to visit: động từ nguyên mẫu có to.<br>C. and: liên từ liệt kê song hành.<br>D. museums (n): các viện bảo tàng (danh từ số nhiều).",
+                    step3: "Đáp án đúng là B (to visit) vì sai cấu trúc công thức đi kèm động từ spend. Ta có cấu trúc bất biến: 'Spend + thời gian/tiền bạc + V-ing' (dành thời gian làm việc gì). Vì thế, động từ 'to visit' bắt buộc phải chuyển sang dạng danh động từ đuôi -ing. Sửa 'to visit' thành 'visiting'.",
+                    step4: "A chia chuẩn ngôi thứ ba số ít hiện tại đơn, C và D tuân thủ đúng quy tắc liệt kê danh từ số nhiều tương đồng."
+                }
+            },
+            {
+                id: 100,
+                source: "Bình Thuận",
+                sentence: "My father prefers watching films at home than going to the cinema.",
+                displayQuestion: "Identify the incorrect underlined part:<br>My father <span class='ul-error'>prefers</span> (A) <span class='ul-error'>watching</span> (B) films at home <span class='ul-error'>than</span> (C) <span class='ul-error'>going</span> (D) to the cinema.",
+                options: [
+                    { key: "A", text: "prefers" },
+                    { key: "B", text: "watching" },
+                    { key: "C", text: "than" },
+                    { key: "D", text: "going" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Dịch câu gốc: 'Bố của tôi thích xem các bộ phim ở nhà hơn là đi đến rạp chiếu phim.'",
+                    step2: "Phân tích các từ gạch chân:<br>A. prefers (v): thích hơn (chia số ít hiện tại đơn).<br>B. watching (v-ing): việc xem phim (danh động từ sau prefer).<br>C. than (conj): từ nối so sánh hơn (hơn là).<br>D. going (v-ing): việc đi lại (đảm bảo song hành dạng v-ing với watching).",
+                    step3: "Đáp án đúng là C (than) vì lỗi sử dụng sai từ nối so sánh của cấu trúc sở thích 'prefer'. Để diễn đạt ý thích làm việc này hơn làm việc kia, tiếng Anh áp dụng cấu trúc độc quyền cố định: 'Prefer + V-ing + TO + V-ing' (không dùng từ 'than' như cấu trúc would rather hay so sánh hơn thông thường). Do đó, ta phải thay thế từ 'than' thành từ 'to'.",
+                    step4: "A chia chuẩn theo ngôi số ít chủ ngữ người bố, B và D song hành hoàn chỉnh cấu trúc danh động từ lựa chọn sở thích."
+                }
+            }
+        ];
+
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById("quiz-container");
+            container.innerHTML = "";
+
+            quizData.forEach((q, index) => {
+                const card = document.createElement("div");
+                card.className = "quiz-card";
+                card.id = `card-${q.id}`;
+
+                // Label số thứ tự câu và nguồn đề thi chuyên
+                const numLabel = document.createElement("div");
+                numLabel.className = "question-number";
+                numLabel.innerText = `Câu số ${q.id}`;
+                card.appendChild(numLabel);
+
+                const sourceLabel = document.createElement("div");
+                sourceLabel.className = "source-tag";
+                sourceLabel.innerText = `Đề Chuyên ${q.source}`;
+                card.appendChild(sourceLabel);
+
+                // Văn bản câu hỏi
+                const qText = document.createElement("div");
+                qText.className = "question-text";
+                qText.innerHTML = q.displayQuestion;
+                card.appendChild(qText);
+
+                // Grid đáp án ABCD
+                const grid = document.createElement("div");
+                grid.className = "options-grid";
+
+                q.options.forEach(opt => {
+                    const btn = document.createElement("button");
+                    btn.className = `option-btn btn-choice-${q.id}`;
+                    btn.innerHTML = `<strong>${opt.key}.</strong> ${opt.text}`;
+                    btn.onclick = () => handleABCDSelect(q.id, opt.key, btn);
+                    grid.appendChild(btn);
+                });
+                card.appendChild(grid);
+
+                // Khung giải thích chi tiết ẩn sẵn
+                const expBox = document.createElement("div");
+                expBox.className = "explanation-box";
+                expBox.id = `explanation-${q.id}`;
+                expBox.innerHTML = `
+                    <h4>💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</h4>
+                    <div class="exp-section"><strong>1. Dịch nghĩa toàn câu:</strong> ${q.explanation.step1}</div>
+                    <div class="exp-section"><strong>2. Phân tích ngữ nghĩa từ loại:</strong> ${q.explanation.step2}</div>
+                    <div class="exp-section"><strong>3. Vì sao chọn đáp án này?</strong> ${q.explanation.step3}</div>
+                    <div class="exp-section"><strong>4. Tại sao các phương án khác đúng ngữ pháp?</strong> ${q.explanation.step4}</div>
+                `;
+                card.appendChild(expBox);
+
+                container.appendChild(card);
+            });
+        }
+
+        // --- WEB AUDIO API SINH ÂM THANH TỰ ĐỘNG ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(isCorrect) {
+            if (isCorrect) {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); 
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); 
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else {
+                let now = audioCtx.currentTime;
+                [330, 247, 196].forEach((freq, index) => {
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + index * 0.12);
+                    gain.gain.setValueAtTime(0.12, now + index * 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + (index + 1) * 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + index * 0.12);
+                    osc.stop(now + (index + 1) * 0.12);
+                });
+            }
+        }
+
+        // --- CANVAS PHÁO GIẤY CONFETTI ---
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            canvas.style.display = "block";
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 55%)`,
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.06 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+            animateConfetti();
+            setTimeout(() => { canvas.style.display = "none"; }, 1800);
+        }
+
+        function animateConfetti() {
+            if (canvas.style.display === "none") return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - idx / 3) * 12;
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // --- LOGIC XỬ LÝ CHỌN ĐÁP ÁN TỨC THÌ ---
+        function handleABCDSelect(questionId, selectedKey, clickedBtn) {
+            if (userAnswers[questionId]) return;
+
+            userAnswers[questionId] = selectedKey;
+            const currentQuestion = quizData.find(q => q.id === questionId);
+            const card = document.getElementById(`card-${questionId}`);
+            const allButtons = card.querySelectorAll(`.btn-choice-${questionId}`);
+
+            allButtons.forEach(btn => btn.classList.add("disabled"));
+
+            if (selectedKey === currentQuestion.correct) {
+                clickedBtn.classList.add("correct-choice");
+                playSound(true);
+                triggerConfetti();
+            } else {
+                clickedBtn.classList.add("wrong-choice");
+                card.classList.add("shake");
+                setTimeout(() => card.classList.remove("shake"), 400);
+                playSound(false);
+
+                // Tự động hiển thị màu xanh cho đáp án đúng để đối chiếu ngay
+                allButtons.forEach(btn => {
+                    if (btn.innerText.trim().startsWith(currentQuestion.correct)) {
+                        btn.classList.add("correct-choice");
+                    }
+                });
+            }
+
+            // Hiển thị ngay lập tức khung giải thích siêu chi tiết dưới câu hỏi
+            document.getElementById(`explanation-${questionId}`).style.display = "block";
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const totalQuestions = quizData.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            const percent = (answeredCount / totalQuestions) * 100;
+            document.getElementById("main-progress").style.width = percent + "%";
+        }
+
+        function submitExam() {
+            const total = quizData.length;
+            let correctCount = 0;
+
+            quizData.forEach(q => {
+                if (userAnswers[q.id] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const scorePercent = (correctCount / total) * 100;
+            const scoreText = document.getElementById("score-text");
+            const commentText = document.getElementById("comment-text");
+
+            scoreText.innerText = `${correctCount} / ${total}`;
+
+            // Phân tầng nhận xét động viên chuẩn barem yêu cầu
+            if (scorePercent < 50) {
+                commentText.innerText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercent >= 60 && scorePercent <= 80) {
+                commentText.innerText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else {
+                commentText.innerText = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!";
+            }
+
+            document.getElementById("result-modal").style.display = "flex";
+            if (scorePercent >= 80) triggerConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById("result-modal").style.display = "none";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
